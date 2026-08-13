@@ -17,7 +17,8 @@ let state = {
 const STORAGE_KEYS = {
     THEME: 'sat4_theme',
     VOTES: 'sat4_votes_data',
-    LAST_VOTED: 'sat4_last_voted'
+    LAST_VOTED: 'sat4_last_voted',
+    USER_VOTED: 'sat4_user_voted'  // tracks which places THIS user has voted for
 };
 
 // Load State from LocalStorage
@@ -40,10 +41,50 @@ function loadState() {
     }
 }
 
+// Get list of places this user has already voted for
+function getUserVotedPlaces() {
+    const saved = localStorage.getItem(STORAGE_KEYS.USER_VOTED);
+    return saved ? JSON.parse(saved) : [];
+}
+
+// Mark a place as voted by this user
+function markUserVoted(optionKey) {
+    const voted = getUserVotedPlaces();
+    if (!voted.includes(optionKey)) {
+        voted.push(optionKey);
+        localStorage.setItem(STORAGE_KEYS.USER_VOTED, JSON.stringify(voted));
+    }
+}
+
+// Check if this user has already voted for a place
+function hasUserVoted(optionKey) {
+    return getUserVotedPlaces().includes(optionKey);
+}
+
 // Save State to LocalStorage
 function saveVotesState() {
     localStorage.setItem(STORAGE_KEYS.VOTES, JSON.stringify(state.votes));
     localStorage.setItem(STORAGE_KEYS.LAST_VOTED, state.lastVoted || '');
+}
+
+// Show a toast message
+function showToast(message) {
+    let toast = document.getElementById('vote-toast');
+    if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'vote-toast';
+        toast.style.cssText = `
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+            background: rgba(255,80,80,0.92); color: #fff; padding: 14px 28px;
+            border-radius: 50px; font-size: 1rem; font-weight: 600;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3); z-index: 9999;
+            backdrop-filter: blur(10px); opacity: 0; transition: opacity 0.3s;
+        `;
+        document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.style.opacity = '1';
+    setTimeout(() => { toast.style.opacity = '0'; }, 2500);
 }
 
 // Apply Theme
@@ -101,14 +142,22 @@ function updateResultsUI() {
             }
         }
 
-        // Keep voting buttons active so anyone can click them repeatedly
+        // Disable button if this user already voted for this place
         const voteBtn = document.getElementById(`btn-${optionKey}`);
         if (voteBtn) {
-            voteBtn.disabled = false;
-            voteBtn.innerHTML = 'Vote';
-            voteBtn.classList.remove('voted');
-            voteBtn.style.opacity = '1';
-            voteBtn.style.cursor = 'pointer';
+            if (hasUserVoted(optionKey)) {
+                voteBtn.disabled = true;
+                voteBtn.innerHTML = '✓ Voted';
+                voteBtn.classList.add('voted');
+                voteBtn.style.opacity = '0.7';
+                voteBtn.style.cursor = 'not-allowed';
+            } else {
+                voteBtn.disabled = false;
+                voteBtn.innerHTML = 'Vote';
+                voteBtn.classList.remove('voted');
+                voteBtn.style.opacity = '1';
+                voteBtn.style.cursor = 'pointer';
+            }
         }
     });
 
@@ -119,10 +168,19 @@ function updateResultsUI() {
     }
 }
 
-// Vote for an option (unlocked)
+// Vote for an option — restricted to 1 vote per place per user
 function castVote(optionKey) {
+    // Check if user already voted for this place
+    if (hasUserVoted(optionKey)) {
+        showToast('⚠️ Aapne pehle se vote kar diya hai is jagah ke liye!');
+        return;
+    }
+
     state.lastVoted = optionKey;
     state.votes[optionKey] += 1;
+
+    // Mark this place as voted by the user
+    markUserVoted(optionKey);
 
     saveVotesState();
     updateResultsUI();
@@ -140,6 +198,9 @@ function resetVote() {
         hazelnut: 0
     };
     state.lastVoted = null;
+
+    // Also clear this user's voting record so they can vote again
+    localStorage.removeItem(STORAGE_KEYS.USER_VOTED);
 
     saveVotesState();
     updateResultsUI();
