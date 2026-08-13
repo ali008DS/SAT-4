@@ -1,0 +1,12 @@
+{
+  "name": "sat-4-food-poll",
+  "version": "1.0.0",
+  "description": "SAT-4 Kanpur Food Spot Poll Website",
+  "main": "Sat-04.html",
+  "scripts": {
+    "dev": "npx http-server -p 8000"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

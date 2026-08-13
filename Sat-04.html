@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAT-4 | Kanpur Food Poll</title>
+    <meta name="description"
+        content="Vote for your favorite food spot in Kanpur. Choose between Kake di Hatti, Mocha, Barbeque Nation, and The Hazelnut Factory with multiple high-quality themes.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Confetti Overlay Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Header & Theme Switcher -->
+    <header>
+        <div class="brand-container">
+            <h1 class="main-title" id="poll-title">SAT-4</h1>
+            <p class="subtitle">Kanpur's Culinary Showdown</p>
+        </div>
+
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+        <!-- Intro Section -->
+        <section class="intro-section">
+            <h2>Where are we dining next?</h2>
+            <p>
+                Four of Kanpur's most celebrated food spots are competing for the crown.
+                Whether you crave authentic clay-oven naans, high-end café vibes, live table grills, or luxurious
+                artisanal pastries,
+                cast your vote below to help decide the favorite spot in town!
+            </p>
+        </section>
+
+        <!-- Restaurant Grid Cards -->
+        <section class="cards-grid" aria-label="Kanpur Restaurant Options">
+            <!-- Option 1: Kake di Hatti -->
+            <article class="restaurant-card" id="card-kake">
+                <div class="card-media">
+                    <img class="card-img primary-img" src="images/kake_di_hatti.png"
+                        alt="Kake di Hatti Kanpur Exterior">
+                    <img class="card-img secondary-img" src="images/kake_di_hatti_interior.png"
+                        alt="Kake di Hatti Kanpur Interior">
+                    <div class="card-tags">
+                        <span class="tag accent-tag">🔥 Punjabi</span>
+                        <span class="tag">Civil Lines</span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Kake di Hatti</h3>
+                    <p class="card-description">
+                        Bringing the rich, buttery heritage of old Delhi's clay ovens straight to Kanpur.
+                        Legendary for serving oversized, hand-stretched stuffed naans and slow-simmered, ultra-creamy
+                        Dal Makhani.
+                    </p>
+                    <div class="highlights-container">
+                        <h4 class="highlights-title">Signature Dishes</h4>
+                        <ul class="highlights-list">
+                            <li class="highlight-item">Giant Kake Naan</li>
+                            <li class="highlight-item">Dal Makhani</li>
+                            <li class="highlight-item">Amritsari Kulcha</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="vote-btn-container">
+                    <button class="vote-btn" id="btn-kake" data-option="kake">Vote</button>
+                </div>
+            </article>
+
+            <!-- Option 2: Mocha -->
+            <article class="restaurant-card" id="card-mocha">
+                <div class="card-media">
+                    <img class="card-img primary-img" src="images/mocha_kanpur.png" alt="Mocha Kanpur Exterior">
+                    <img class="card-img secondary-img" src="images/mocha_kanpur_interior.png"
+                        alt="Mocha Kanpur Interior">
+                    <div class="card-tags">
+                        <span class="tag accent-tag">🍕 Cafe Lounge</span>
+                        <span class="tag">Civil Lines</span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Mocha</h3>
+                    <p class="card-description">
+                        A beautiful open-air garden cafe lounge and an iconic Kanpur hangout.
+                        Offering the perfect mix of cozy green environments, gourmet chocolate shakes, artisanal
+                        mocktails, and thin-crust pizzas.
+                    </p>
+                    <div class="highlights-container">
+                        <h4 class="highlights-title">Signature Dishes</h4>
+                        <ul class="highlights-list">
+                            <li class="highlight-item">Gourmet Shakes</li>
+                            <li class="highlight-item">Wood-fired Pizza</li>
+                            <li class="highlight-item">Alfredo Pasta</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="vote-btn-container">
+                    <button class="vote-btn" id="btn-mocha" data-option="mocha">Vote</button>
+                </div>
+            </article>
+
+            <!-- Option 3: Barbeque Nation -->
+            <article class="restaurant-card" id="card-bbq">
+                <div class="card-media">
+                    <img class="card-img primary-img" src="images/barbeque_nation_kanpur.png"
+                        alt="Barbeque Nation Kanpur Storefront">
+                    <img class="card-img secondary-img" src="images/barbeque_nation_kanpur_interior.png"
+                        alt="Barbeque Nation Kanpur Dining Room">
+                    <div class="card-tags">
+                        <span class="tag accent-tag">🍢 Live Grill</span>
+                        <span class="tag">Z Square Mall</span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Barbeque Nation</h3>
+                    <p class="card-description">
+                        Kanpur's ultimate feast. Sizzle skewers of spiced tikka and kebabs directly on the built-in
+                        charcoal grill on your table,
+                        followed by a lavish unlimited main course buffet and dessert spread.
+                    </p>
+                    <div class="highlights-container">
+                        <h4 class="highlights-title">Signature Dishes</h4>
+                        <ul class="highlights-list">
+                            <li class="highlight-item">Cajun Potato</li>
+                            <li class="highlight-item">Tandoori Kebabs</li>
+                            <li class="highlight-item">Mango Kulfi</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="vote-btn-container">
+                    <button class="vote-btn" id="btn-bbq" data-option="bbq">Vote</button>
+                </div>
+            </article>
+
+            <!-- Option 4: The Hazelnut Factory -->
+            <article class="restaurant-card" id="card-hazelnut">
+                <div class="card-media">
+                    <img class="card-img primary-img" src="images/the_hazelnut_factory.png"
+                        alt="The Hazelnut Factory Kanpur Storefront">
+                    <img class="card-img secondary-img" src="images/the_hazelnut_factory_interior.png"
+                        alt="The Hazelnut Factory Kanpur Display Counter">
+                    <div class="card-tags">
+                        <span class="tag accent-tag">🍰 Patisserie</span>
+                        <span class="tag">Civil Lines</span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">The Hazelnut Factory</h3>
+                    <p class="card-description">
+                        An elegant bakery, artisanal sweet shop, and high-end dessert cafe.
+                        Featuring a luxurious atmosphere and gorgeous displays of colorful macarons, gourmet cakes,
+                        pastries, and Italian delicacies.
+                    </p>
+                    <div class="highlights-container">
+                        <h4 class="highlights-title">Signature Dishes</h4>
+                        <ul class="highlights-list">
+                            <li class="highlight-item">Hazelnut Mousse</li>
+                            <li class="highlight-item">Macarons</li>
+                            <li class="highlight-item">Ferrero Rocher Shake</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="vote-btn-container">
+                    <button class="vote-btn" id="btn-hazelnut" data-option="hazelnut">Vote</button>
+                </div>
+            </article>
+        </section>
+
+        <!-- Live Standings Results Panel -->
+        <section class="results-panel" aria-label="Poll Results">
+            <div class="results-header">
+                <h2 class="results-title">Live Standings</h2>
+                <div class="total-votes-pill">Total: <span id="total-votes-count">0</span> votes</div>
+            </div>
+
+            <div class="results-list">
+                <!-- Kake di Hatti Result -->
+                <div class="result-item">
+                    <div class="result-meta">
+                        <span class="result-label">
+                            Kake di Hatti
+                            <span class="user-vote-marker" id="marker-kake" style="display: none;">Your Vote</span>
+                        </span>
+                        <div class="numbers-group">
+                            <span class="result-percentage" id="percent-kake">0%</span>
+                            <small class="result-count" id="count-kake"
+                                style="opacity:0.7; font-size:0.8rem; margin-left:0.5rem;"></small>
+                        </div>
+                    </div>
+                    <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0"
+                        aria-valuemax="100">
+                        <div class="progress-fill" id="fill-kake"></div>
+                    </div>
+                </div>
+
+                <!-- Mocha Result -->
+                <div class="result-item">
+                    <div class="result-meta">
+                        <span class="result-label">
+                            Mocha
+                            <span class="user-vote-marker" id="marker-mocha" style="display: none;">Your Vote</span>
+                        </span>
+                        <div class="numbers-group">
+                            <span class="result-percentage" id="percent-mocha">0%</span>
+                            <small class="result-count" id="count-mocha"
+                                style="opacity:0.7; font-size:0.8rem; margin-left:0.5rem;"></small>
+                        </div>
+                    </div>
+                    <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0"
+                        aria-valuemax="100">
+                        <div class="progress-fill" id="fill-mocha"></div>
+                    </div>
+                </div>
+
+                <!-- Barbeque Nation Result -->
+                <div class="result-item">
+                    <div class="result-meta">
+                        <span class="result-label">
+                            Barbeque Nation
+                            <span class="user-vote-marker" id="marker-bbq" style="display: none;">Your Vote</span>
+                        </span>
+                        <div class="numbers-group">
+                            <span class="result-percentage" id="percent-bbq">0%</span>
+                            <small class="result-count" id="count-bbq"
+                                style="opacity:0.7; font-size:0.8rem; margin-left:0.5rem;"></small>
+                        </div>
+                    </div>
+                    <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0"
+                        aria-valuemax="100">
+                        <div class="progress-fill" id="fill-bbq"></div>
+                    </div>
+                </div>
+
+                <!-- The Hazelnut Factory Result -->
+                <div class="result-item">
+                    <div class="result-meta">
+                        <span class="result-label">
+                            The Hazelnut Factory
+                            <span class="user-vote-marker" id="marker-hazelnut" style="display: none;">Your Vote</span>
+                        </span>
+                        <div class="numbers-group">
+                            <span class="result-percentage" id="percent-hazelnut">0%</span>
+                            <small class="result-count" id="count-hazelnut"
+                                style="opacity:0.7; font-size:0.8rem; margin-left:0.5rem;"></small>
+                        </div>
+                    </div>
+                    <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0"
+                        aria-valuemax="100">
+                        <div class="progress-fill" id="fill-hazelnut"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reset-voting-container" id="reset-container" style="display: none;">
+                <button class="reset-btn" id="reset-btn">🗑️ Reset Poll</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 SAT-4 Foodies Guide. Kanpur Edition.</p>
+        <p class="footer-note">All background assets generated dynamically. Persistence powered by LocalStorage.</p>
+    </footer>
+
+    <!-- App Logic -->
+    <script src="app.js"></script>
+</body>
+
+</html>
